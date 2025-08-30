@@ -1,0 +1,20 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: USERSERVICES
+              uri: lb://USERSERVICES
+              predicates:
+                - Path=/users/**
+
+            - id: RATINGSERVICE
+              uri: lb://RATINGSERVICE
+              predicates:
+                - Path=/ratings/**
+
+            - id: HOTELSERVICES
+              uri: lb://HOTELSERVICES
+              predicates:
+                - Path=/hotels/**
